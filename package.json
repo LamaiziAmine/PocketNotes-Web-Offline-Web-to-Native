@@ -1,0 +1,18 @@
+{
+  "name": "pocketnotes-offline-demo",
+  "version": "1.0.0",
+  "description": "Application de démonstration Offline-First (PWA) & Web-to-Native (Capacitor)",
+  "scripts": {
+    "start": "node server.js",
+    "cap:add:android": "node ./node_modules/@capacitor/cli/bin/capacitor add android",
+    "cap:sync": "node ./node_modules/@capacitor/cli/bin/capacitor sync android",
+    "cap:open": "node ./node_modules/@capacitor/cli/bin/capacitor open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

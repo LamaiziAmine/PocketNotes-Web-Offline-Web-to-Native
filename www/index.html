@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>PocketNotes — Offline &amp; Web-to-Native</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <h1>PocketNotes</h1>
+        <p>Démo Offline-First &amp; Web-to-Native</p>
+      </div>
+      <div class="status-controls">
+        <span id="network-badge" class="network-badge online">🟢 En ligne</span>
+        <button id="toggle-offline-btn" type="button" class="btn-simulate" title="Basculer le mode hors ligne pour la démo">
+          Simuler Hors-ligne
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="Statistiques et synchronisation">
+      <div class="stats-items">
+        <div class="stat"><strong id="total-count">0</strong> <span>notes</span></div>
+        <div class="stat"><strong id="pending-count">0</strong> <span>en attente</span></div>
+      </div>
+      <button id="sync-btn" type="button" class="btn-sync" disabled>
+        🔄 Synchroniser
+      </button>
+    </section>
+
+    <form id="note-form" class="note-form">
+      <input
+        id="note-input"
+        type="text"
+        placeholder="Écrire une note ou tâche rapide..."
+        autocomplete="off"
+        required
+      />
+      <div class="form-actions">
+        <select id="note-category" aria-label="Catégorie">
+          <option value="Note">📝 Note</option>
+          <option value="Tâche">✅ Tâche</option>
+          <option value="Idée">💡 Idée</option>
+        </select>
+        <button type="submit" class="btn-add">Ajouter</button>
+      </div>
+    </form>
+
+    <ul id="notes-list" class="notes-list" aria-live="polite"></ul>
+
+    <footer class="app-footer">
+      <span id="runtime-mode">Mode : Web / PWA</span>
+      <span id="sw-status">Service Worker : Vérification...</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
