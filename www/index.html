@@ -14,21 +14,45 @@
   <main class="app-container">
     <header class="app-header">
       <div class="brand">
-        <h1>PocketNotes</h1>
-        <p>Démo Offline-First &amp; Web-to-Native</p>
+        <div class="brand-logo" aria-hidden="true">PN</div>
+        <div>
+          <h1>PocketNotes</h1>
+          <p>Offline-First &amp; Web-to-Native</p>
+        </div>
       </div>
-      <div class="status-controls">
-        <span id="network-badge" class="network-badge online">🟢 En ligne</span>
-        <button id="toggle-offline-btn" type="button" class="btn-simulate" title="Basculer le mode hors ligne pour la démo">
-          Simuler Hors-ligne
+      <div class="header-actions">
+        <button id="theme-toggle-btn" type="button" class="btn-icon" title="Changer de thème" aria-label="Changer de thème">
+          ☀️
         </button>
+        <div class="status-controls">
+          <span id="network-badge" class="network-badge online">
+            <span class="pulse-dot"></span> En ligne
+          </span>
+          <button id="toggle-offline-btn" type="button" class="btn-simulate" title="Basculer le mode hors ligne pour la démo">
+            Simuler Hors-ligne
+          </button>
+        </div>
       </div>
     </header>
 
+    <div id="offline-banner" class="offline-banner hidden" role="status">
+      <span>📡 Mode hors ligne actif — vos notes sont sauvegardées localement dans <strong>IndexedDB</strong>.</span>
+    </div>
+
     <section class="stats-bar" aria-label="Statistiques et synchronisation">
       <div class="stats-items">
-        <div class="stat"><strong id="total-count">0</strong> <span>notes</span></div>
-        <div class="stat"><strong id="pending-count">0</strong> <span>en attente</span></div>
+        <div class="stat-pill">
+          <strong id="total-count">0</strong>
+          <span>Notes</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="synced-count">0</strong>
+          <span>Sync</span>
+        </div>
+        <div class="stat-pill pending-pill">
+          <strong id="pending-count">0</strong>
+          <span>En attente</span>
+        </div>
       </div>
       <button id="sync-btn" type="button" class="btn-sync" disabled>
         🔄 Synchroniser
@@ -49,9 +73,15 @@
           <option value="Tâche">✅ Tâche</option>
           <option value="Idée">💡 Idée</option>
         </select>
-        <button type="submit" class="btn-add">Ajouter</button>
+        <button type="submit" class="btn-add">+ Ajouter</button>
       </div>
     </form>
+
+    <nav class="filter-tabs" aria-label="Filtrer les notes">
+      <button type="button" class="filter-tab active" data-filter="all">Toutes</button>
+      <button type="button" class="filter-tab" data-filter="pending">⏳ En attente</button>
+      <button type="button" class="filter-tab" data-filter="completed">✅ Terminées</button>
+    </nav>
 
     <ul id="notes-list" class="notes-list" aria-live="polite"></ul>
 
@@ -60,6 +90,8 @@
       <span id="sw-status">Service Worker : Vérification...</span>
     </footer>
   </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script type="module" src="./app.js"></script>
 </body>

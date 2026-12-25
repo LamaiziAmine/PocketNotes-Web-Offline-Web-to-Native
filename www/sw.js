@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pocketnotes-v1';
+const CACHE_NAME = 'pocketnotes-v2';
 
 const APP_SHELL = [
   './',
